@@ -29,4 +29,17 @@
     window.addEventListener("scroll", updateBackToTop, { passive: true });
     updateBackToTop();
   }
+
+  // Deep-link directly to an article inside an expandable guide page.
+  const openGuideFromHash = () => {
+    if (!location.hash) return;
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.matches("details.library-card")) {
+      target.open = true;
+      window.setTimeout(() => target.scrollIntoView({ block: "start", behavior: "smooth" }), 0);
+    }
+  };
+  openGuideFromHash();
+  window.addEventListener("hashchange", openGuideFromHash);
+
 })();
