@@ -28,6 +28,14 @@
     })
     .then((markup) => {
       const parsed = new DOMParser().parseFromString(markup, "text/html");
+      // Preserve guide-specific layout and visual styles on the standalone article page.
+      parsed.head.querySelectorAll("style").forEach((sourceStyle, index) => {
+        const style = document.createElement("style");
+        style.dataset.articleSource = source;
+        style.dataset.articleStyleIndex = String(index);
+        style.textContent = sourceStyle.textContent;
+        document.head.appendChild(style);
+      });
       const card = parsed.getElementById(id);
       if (!card) throw new Error("This article could not be found in the guide.");
       const title = card.querySelector("summary b");
