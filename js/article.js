@@ -41,8 +41,11 @@
       hero.querySelector("h1").textContent = cleanTitle;
       hero.querySelector(".lead").textContent = cleanDescription;
       content.replaceChildren();
-      if (visual) content.appendChild(document.importNode(visual, true));
-      content.appendChild(document.importNode(detail, true));
+      const standaloneCard = document.importNode(card, true);
+      standaloneCard.open = true;
+      const summary = standaloneCard.querySelector("summary");
+      if (summary) summary.remove();
+      content.appendChild(standaloneCard);
       const back = document.createElement("a");
       back.className = "text-link";
       back.href = "knowledge.html";
